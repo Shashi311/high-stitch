@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --landing-primary: #00392a;
+  --landing-green: #00392a;
+  --landing-green-deep: #00392a;
+  --landing-beige: #f5f5ec;
+  --landing-beige-warm: #f6f5f1;
+  --landing-off-white: #f6f5f1;
+  --landing-muted: #d6d6e0;
+  --auth-primary: #00392a;
+  --auth-heading: #000000;
+  --auth-subtext: #BDBED4;
+  --auth-input-border: #bdbed4;
+  --auth-bg-page: #f6f5f1;
+  --font-placard: var(--font-oswald), sans-serif;
+  --font-garet: var(--font-plus-jakarta), sans-serif;
+  --auth-button-text: #F6F5F1;
+}
+
+.auth-heading {
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  /* text-align: center; */
+  left:0;
+  color: var(--auth-heading);
+}
+
+.auth-subtext {
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  left:0;
+  color: #374151;
+}
+.auth-button-text {
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  left:0;
+  color: var(--auth-button-text);
+}
+.auth-forget-password-text {
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  left:0;
+  color: var(--auth-primary);
+}
+
+.auth-logo-subtext {
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--auth-subtext);
+}
+.input-label-text{
+  font-family: var(--font-garet-variable), sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes landing-tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.landing-ribbon-layer {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+  width: max-content;
+  animation: landing-tape-scroll 25s linear infinite;
+}
+
+.landing-ribbon-layer--reverse {
+  animation-direction: reverse;
+}
+
+.landing-ribbon-text {
+  transform: rotate(-5deg);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

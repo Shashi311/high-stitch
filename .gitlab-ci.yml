@@ -1,0 +1,79 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_IMAGE_NAME: registry.gitlab.com/creware-development/highstitch
+  APP_PORT: 3000
+
+# DEVELOPMENT (storefront-develop)
+
+build_dev:
+  stage: build
+  tags:
+    - high-stitch-runner
+  variables:
+    DOCKER_IMAGE_TAG: develop
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    # Use development env
+    - cp .env.development .env.production
+    - docker build -t $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG .
+    - docker push $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+  only:
+    - storefront-develop
+
+deploy_dev:
+  stage: deploy
+  tags:
+    - high-stitch-runner
+  variables:
+    DOCKER_IMAGE_TAG: develop
+    CONTAINER_NAME: highstitch-nextjs-dev
+    CONTAINER_PORT: 4000
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker pull $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+    - docker stop $CONTAINER_NAME || true
+    - docker rm $CONTAINER_NAME || true
+    - docker run -d --name $CONTAINER_NAME -p $CONTAINER_PORT:$APP_PORT --restart always $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+  only:
+    - storefront-develop
+
+#  PRODUCTION (storefront-production branch)
+
+build_prod:
+  stage: build
+  tags:
+    - high-stitch-runner
+  variables:
+    DOCKER_IMAGE_TAG: production
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    # Use production env
+    - cp .env.production .env
+    - docker build -t $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG .
+    - docker push $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+  only:
+    - storefront-production
+
+deploy_prod:
+  stage: deploy
+  tags:
+    - high-stitch-runner
+  variables:
+    DOCKER_IMAGE_TAG: production
+    CONTAINER_NAME: highstitch-nextjs-prod
+    CONTAINER_PORT: 5000
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker pull $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+    - docker stop $CONTAINER_NAME || true
+    - docker rm $CONTAINER_NAME || true
+    - docker run -d --name $CONTAINER_NAME -p $CONTAINER_PORT:$APP_PORT --restart always $DOCKER_IMAGE_NAME:$DOCKER_IMAGE_TAG
+  only:
+    - storefront-production
